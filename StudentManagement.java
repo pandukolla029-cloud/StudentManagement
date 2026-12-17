@@ -4,24 +4,43 @@ class StudentManagement {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter student name: ");
-        String name = sc.nextLine();
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
 
-        System.out.print("Enter roll number: ");
-        int roll = sc.nextInt();
+        for (int i = 1; i <= n; i++) {
+            System.out.println("\nStudent " + i);
 
-        System.out.print("Enter marks: ");
-        int marks = sc.nextInt();
+            System.out.print("Enter name: ");
+            String name = sc.next();
 
-        System.out.println("\n--- Student Details ---");
-        System.out.println("Name: " + name);
-        System.out.println("Roll No: " + roll);
-        System.out.println("Marks: " + marks);
+            System.out.print("Enter Java marks: ");
+            int java = sc.nextInt();
 
-        if (marks >= 35)
-            System.out.println("Result: Pass");
-        else
-            System.out.println("Result: Fail");
+            System.out.print("Enter Python marks: ");
+            int python = sc.nextInt();
+
+            System.out.print("Enter DBMS marks: ");
+            int dbms = sc.nextInt();
+
+            if (java < 0 || java > 100 ||
+                python < 0 || python > 100 ||
+                dbms < 0 || dbms > 100) {
+                System.out.println("Invalid marks!");
+                continue;
+            }
+
+            int total = java + python + dbms;
+            double percentage = total / 3.0;
+
+            System.out.println("\nName: " + name);
+            System.out.println("Total: " + total);
+            System.out.println("Percentage: " + percentage);
+
+            if (java >= 35 && python >= 35 && dbms >= 35)
+                System.out.println("Result: PASS");
+            else
+                System.out.println("Result: FAIL");
+        }
 
         sc.close();
     }
