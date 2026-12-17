@@ -21,6 +21,29 @@ class Student {
 }
 
 class StudentManagement {
+static boolean login() {
+    int attempts = 3;
+
+    while (attempts > 0) {
+        System.out.print("Enter username: ");
+        String username = sc.next();
+
+        System.out.print("Enter password: ");
+        String password = sc.next();
+
+        if (username.equals("admin") &&
+            password.equals("1234")) {
+            System.out.println("Login successful!");
+            return true;
+        }
+
+        attempts--;
+        System.out.println("Invalid login!");
+    }
+
+    System.out.println("Access denied!");
+    return false;
+}
 
     static ArrayList<Student> students = new ArrayList<>();
     static Scanner sc = new Scanner(System.in);
@@ -162,6 +185,10 @@ class StudentManagement {
     }
 
     public static void main(String[] args) {
+
+if (!login()) {
+    return;
+}
         loadData();
 
         while (true) {
