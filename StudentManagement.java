@@ -1,47 +1,70 @@
 import java.util.Scanner;
 
 class StudentManagement {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter number of students: ");
-        int n = sc.nextInt();
+        String[] names = new String[50];
+        int[] marks = new int[50];
+        int count = 0;
 
-        for (int i = 1; i <= n; i++) {
-            System.out.println("\nStudent " + i);
+        while (true) {
+            System.out.println("\n--- STUDENT MANAGEMENT ---");
+            System.out.println("1. Add Student");
+            System.out.println("2. View Students");
+            System.out.println("3. Exit");
 
-            System.out.print("Enter name: ");
-            String name = sc.next();
+            System.out.print("Enter choice: ");
+            int choice = sc.nextInt();
 
-            System.out.print("Enter Java marks: ");
-            int java = sc.nextInt();
+            switch (choice) {
 
-            System.out.print("Enter Python marks: ");
-            int python = sc.nextInt();
+                case 1:
+                    if (count == 50) {
+                        System.out.println("Student limit reached!");
+                        break;
+                    }
 
-            System.out.print("Enter DBMS marks: ");
-            int dbms = sc.nextInt();
+                    System.out.print("Enter name: ");
+                    names[count] = sc.next();
 
-            if (java < 0 || java > 100 ||
-                python < 0 || python > 100 ||
-                dbms < 0 || dbms > 100) {
-                System.out.println("Invalid marks!");
-                continue;
+                    System.out.print("Enter marks: ");
+                    marks[count] = sc.nextInt();
+
+                    if (marks[count] < 0 || marks[count] > 100) {
+                        System.out.println("Invalid marks!");
+                        break;
+                    }
+
+                    count++;
+                    System.out.println("Student added successfully!");
+                    break;
+
+                case 2:
+                    if (count == 0) {
+                        System.out.println("No students found!");
+                    } else {
+                        for (int i = 0; i < count; i++) {
+                            System.out.println("\nName: " + names[i]);
+                            System.out.println("Marks: " + marks[i]);
+
+                            if (marks[i] >= 35)
+                                System.out.println("Result: PASS");
+                            else
+                                System.out.println("Result: FAIL");
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.println("Thank you!");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid choice!");
             }
-
-            int total = java + python + dbms;
-            double percentage = total / 3.0;
-
-            System.out.println("\nName: " + name);
-            System.out.println("Total: " + total);
-            System.out.println("Percentage: " + percentage);
-
-            if (java >= 35 && python >= 35 && dbms >= 35)
-                System.out.println("Result: PASS");
-            else
-                System.out.println("Result: FAIL");
         }
-
-        sc.close();
     }
 }
