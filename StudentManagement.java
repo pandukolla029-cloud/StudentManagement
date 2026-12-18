@@ -141,6 +141,46 @@ static boolean login() {
         else
             students.get(index).display();
     }
+static void generateReport() {
+
+    System.out.print("Enter Student ID: ");
+    int id = sc.nextInt();
+
+    int index = search(id);
+
+    if (index == -1) {
+        System.out.println("Student not found!");
+        return;
+    }
+
+    Student s = students.get(index);
+
+    double percentage = s.marks;
+
+    String grade;
+
+    if (percentage >= 90)
+        grade = "A";
+    else if (percentage >= 80)
+        grade = "B";
+    else if (percentage >= 70)
+        grade = "C";
+    else if (percentage >= 60)
+        grade = "D";
+    else if (percentage >= 35)
+        grade = "E";
+    else
+        grade = "F";
+
+    System.out.println("\n===== STUDENT REPORT CARD =====");
+    System.out.println("Student ID: " + s.id);
+    System.out.println("Student Name: " + s.name);
+    System.out.println("Marks: " + s.marks + "/100");
+    System.out.println("Percentage: " + percentage + "%");
+    System.out.println("Grade: " + grade);
+    System.out.println("Result: " +
+        (s.marks >= 35 ? "PASS" : "FAIL"));
+}
 
     static void updateMarks() {
         System.out.print("Enter Student ID: ");
@@ -198,8 +238,8 @@ if (!login()) {
             System.out.println("3. Search Student");
             System.out.println("4. Update Marks");
             System.out.println("5. Delete Student");
-            System.out.println("6. Exit");
-
+            System.out.println("6. Generate Student Report");
+            System.out.println("7. Exit");
             System.out.print("Enter choice: ");
             int choice = sc.nextInt();
 
@@ -210,7 +250,9 @@ if (!login()) {
                 case 4: updateMarks(); break;
                 case 5: deleteStudent(); break;
 
-                case 6:
+                case 6: generateReport(); break;
+
+                case 7:
                     saveData();
                     System.out.println("Thank you!");
                     sc.close();
